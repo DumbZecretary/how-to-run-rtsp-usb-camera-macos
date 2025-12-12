@@ -1,45 +1,45 @@
-### Bước 1: Cài ffmpeg
+### Step 1: Install ffmpeg
 
 ```bash
 brew install ffmpeg
 ```
 
-### Bước 2: Cài đặt docker
+### Step 2: Install docker
 
 ```bash
 brew install docker
 ```
 
-### Bước 3: Cài đặt docker-compose
+### Step 3: Install docker-compose
 
 ```bash
 brew install docker-compose
 ```
 
-### Bước 4: Kết nối camera USB vào máy
+### Step 4: Connect USB camera to the machine
 
-### Bước 5: Kiểm tra danh sách camera
+### Step 5: Check camera list
 
 ```bash
 system_profiler SPCameraDataType
 ```
 
-### Bước 6: Kiểm tra ffmeg kết nối camera
+### Step 6: Check ffmpeg camera connection
 
 ```bash
 ffmpeg -list_devices true -f avfoundation -i ""
 ```
 
-Giả sử kết quả là:
+Assuming the result is:
 
 ```bash
 [0] Camera build-in
 [1] Rapoo Camera
 ```
 
-### Bước 7: Khởi chạy docker container mediamtx
+### Step 7: Start mediamtx docker container
 
-Tạo thư mục `mediamtx_docker`
+Create directory `mediamtx_docker`
 
 Docker compose file `docker-compose.yml`:
 
@@ -54,10 +54,10 @@ services:
     volumes:
       - ./mediamtx.yml:/mediamtx.yml:ro
     restart: unless-stopped
-    network_mode: bridge # Sử dụng default bridge network
+    network_mode: bridge # Use default bridge network
 ```
 
-với file yaml `mediamtx.yml` trong thư mục `mediamtx_docker`
+with yaml file `mediamtx.yml` in the `mediamtx_docker` directory
 
 ```yaml
 api: yes
@@ -68,7 +68,7 @@ rtspAddress: :8554
 protocols: [tcp, udp]
 encryption: "no"
 
-# Authentication Tuyệt đối không dùng cấu hình này khi có readUser và readPass
+# Authentication - DO NOT use this configuration when readUser and readPass are set
 # authMethod: internal
 # authInternalUsers:
 #   - user: admin
@@ -87,9 +87,9 @@ paths:
     readPass: admin123
 ```
 
-Sau đó chạy lệnh `docker compose -f mediamtx_docker/docker-compose.yml up -d` để khởi chạy container mediamtx
+Then run the command `docker compose -f mediamtx_docker/docker-compose.yml up -d` to start the mediamtx container
 
-### Bước 8: Chạy script stream camera
+### Step 8: Run camera streaming script
 
 ```bash
 ffmpeg -f avfoundation \
@@ -105,24 +105,24 @@ ffmpeg -f avfoundation \
 rtsp://admin:admin123@localhost:8554/mystream
 ```
 
-Trong đó các tham số là:
+Where the parameters are:
 
-- `-f avfoundation`: sử dụng camera AVFoundation
-- `-framerate 30`: tốc độ khung hình 30fps
-- `-video_size 1280x720`: kích thước video 1280x720
-- `-pixel_format uyvy422`: định dạng pixel uyvy422
-- `-i "Rapoo Camera"`: tên camera hoặc index camera như "1" hay "2"
-- `-c:v hevc_videotoolbox`: codec video hevc_videotoolbox để đảm bảo chất lượng tốt nhất
-- `-b:v 2M`: tốc độ bit 2M
-- `-realtime true`: chạy realtime
-- `-f rtsp`: định dạng rtsp
-- `-rtsp_transport tcp`: transport tcp
-- `rtsp://admin:admin123@localhost:8554/mystream`: url rtsp
-- `admin:admin123`: username và password để kết nối đến mediamtx
-- `localhost:8554`: port mediamtx
-- `mystream`: tên stream
+- `-f avfoundation`: use AVFoundation camera
+- `-framerate 30`: frame rate 30fps
+- `-video_size 1280x720`: video size 1280x720
+- `-pixel_format uyvy422`: pixel format uyvy422
+- `-i "Rapoo Camera"`: camera name or camera index like "1" or "2"
+- `-c:v hevc_videotoolbox`: video codec hevc_videotoolbox for best quality
+- `-b:v 2M`: bitrate 2M
+- `-realtime true`: run in realtime
+- `-f rtsp`: rtsp format
+- `-rtsp_transport tcp`: tcp transport
+- `rtsp://admin:admin123@localhost:8554/mystream`: rtsp url
+- `admin:admin123`: username and password to connect to mediamtx
+- `localhost:8554`: mediamtx port
+- `mystream`: stream name
 
-### Bước 9: Kiểm tra stream camera
+### Step 9: Check camera stream
 
 ```bash
 ffplay -rtsp_transport tcp \

@@ -8,5 +8,5 @@ services:
     volumes:
       - ./mediamtx.yml:/mediamtx.yml:ro
     restart: unless-stopped
-    network_mode: bridge # Sử dụng default bridge network
+    network_mode: bridge # Use default bridge network
 
