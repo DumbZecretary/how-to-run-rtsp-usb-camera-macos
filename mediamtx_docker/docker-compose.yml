@@ -1,0 +1,12 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    container_name: mediamtx
+    ports:
+      - "${RTSP_PORT:-8554}:8554" # RTSP port
+      - "${MEDIAMTX_API_PORT:-9997}:9997" # API port
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+    restart: unless-stopped
+    network_mode: bridge # Sử dụng default bridge network
+

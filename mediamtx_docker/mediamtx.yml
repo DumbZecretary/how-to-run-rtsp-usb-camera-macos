@@ -1,0 +1,29 @@
+# MediaMTX Configuration - Auto-generated
+# Documentation: https://github.com/bluenviron/mediamtx
+
+# API configuration
+api: yes
+apiAddress: 0.0.0.0:9997
+
+# RTSP configuration
+rtspAddress: :8554
+protocols: [tcp, udp]
+encryption: "no"
+
+# Authentication
+# authMethod: internal
+# authInternalUsers:
+#   - user: admin
+#     pass: admin123
+
+# Path configuration
+paths:
+  all:
+    # Allow publishing from localhost (this script)
+    publishUser: ""
+    publishPass: ""
+    publishIPs: ["127.0.0.1", "172.0.0.0/8", "192.168.0.0/16"]
+
+    # Require authentication for reading/viewing
+    readUser: admin
+    readPass: admin123
